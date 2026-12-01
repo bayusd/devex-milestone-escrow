@@ -1,0 +1,90 @@
+{
+  "preamble": {
+    "title": "bayusd/hello-escrow",
+    "description": "Aiken contracts for project 'bayusd/hello-escrow'",
+    "version": "0.0.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.24+bacbeb3"
+    },
+    "license": "Apache-2.0"
+  },
+  "validators": [
+    {
+      "title": "hello_escrow.hello_escrow.spend",
+      "datum": {
+        "title": "datum",
+        "schema": {
+          "$ref": "#/definitions/hello_escrow~1logic~1HelloDatum"
+        }
+      },
+      "redeemer": {
+        "title": "redeemer",
+        "schema": {
+          "$ref": "#/definitions/hello_escrow~1logic~1HelloRedeemer"
+        }
+      },
+      "compiledCode": "59019301010029800aba2aba1aab9faab9eaab9dab9a48888896600264653001300700198039804000cdc3a400530070024888966002600460106ea800e26466453001159800980098059baa0028999119912cc004c014c03cdd5005c400a2b300100289919912cc004c03000a264b3001300d30133754602c602e60286ea8c058c050dd5002c4cdc4001000c4cdc4801000a024375a602a60266ea800e2b300130080028a508a5140448088c040dd50009bad3013301430143011375400a602460206ea8c048c040dd5000c528201c403864646600200200644b30010018a508acc004cdc79bae30130010038a51899801001180a000a01e40486eb8c040c038dd50011808180898089808980898089808980898071baa006300e300c37540046eb0c038c03cc03cc03cc03cc03cc03cc03cc03cc030dd500245900a4c02cdd5003cc03800d2225980098020014566002601e6ea802a00716404115980098040014566002601e6ea802a00716404116403480686018601a0026e1d20003009375400716401c30070013003375400f149a26cac80081",
+      "hash": "df72c5388e781b1ae473bdf98e803d3762cfce47cf66de3728bea779"
+    },
+    {
+      "title": "hello_escrow.hello_escrow.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "compiledCode": "59019301010029800aba2aba1aab9faab9eaab9dab9a48888896600264653001300700198039804000cdc3a400530070024888966002600460106ea800e26466453001159800980098059baa0028999119912cc004c014c03cdd5005c400a2b300100289919912cc004c03000a264b3001300d30133754602c602e60286ea8c058c050dd5002c4cdc4001000c4cdc4801000a024375a602a60266ea800e2b300130080028a508a5140448088c040dd50009bad3013301430143011375400a602460206ea8c048c040dd5000c528201c403864646600200200644b30010018a508acc004cdc79bae30130010038a51899801001180a000a01e40486eb8c040c038dd50011808180898089808980898089808980898071baa006300e300c37540046eb0c038c03cc03cc03cc03cc03cc03cc03cc03cc030dd500245900a4c02cdd5003cc03800d2225980098020014566002601e6ea802a00716404115980098040014566002601e6ea802a00716404116403480686018601a0026e1d20003009375400716401c30070013003375400f149a26cac80081",
+      "hash": "df72c5388e781b1ae473bdf98e803d3762cfce47cf66de3728bea779"
+    }
+  ],
+  "definitions": {
+    "Int": {
+      "dataType": "integer"
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "hello_escrow/logic/HelloDatum": {
+      "title": "HelloDatum",
+      "anyOf": [
+        {
+          "title": "HelloDatum",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "client",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "freelancer",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "deadline",
+              "$ref": "#/definitions/Int"
+            }
+          ]
+        }
+      ]
+    },
+    "hello_escrow/logic/HelloRedeemer": {
+      "title": "HelloRedeemer",
+      "anyOf": [
+        {
+          "title": "Release",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "Refund",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    }
+  }
+}

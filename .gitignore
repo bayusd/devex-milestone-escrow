@@ -1,0 +1,11 @@
+# Secrets — never commit
+wallet.json
+wallet-*.json
+.env
+*.key
+*.pem
+
+# Build artifacts
+node_modules/
+build/
+dist/

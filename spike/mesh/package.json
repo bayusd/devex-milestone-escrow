@@ -1,0 +1,10 @@
+{
+  "name": "spike-mesh",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MeshJS toolchain spike for Milestone Escrow (Cardano DevEX)",
+  "dependencies": {
+    "@meshsdk/core": "^1.9.2"
+  }
+}
